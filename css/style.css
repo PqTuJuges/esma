@@ -1,0 +1,116 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #3b2a4a;
+  background: linear-gradient(160deg, #ffe3ec 0%, #fff4d6 50%, #e3f0ff 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  line-height: 1.7;
+  text-align: center;
+}
+
+#confetti {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none; z-index: 50;
+}
+
+section { padding: 4rem 6vw; max-width: 800px; margin: 0 auto; }
+h1 { font-family: Georgia, serif; font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.2; margin: .5rem 0 1rem; }
+h1 span { color: #e0457b; }
+h2 { font-family: Georgia, serif; font-size: 1.8rem; margin-bottom: 1.5rem; color: #e0457b; }
+.small { text-transform: uppercase; letter-spacing: .15em; font-size: .85rem; color: #8a7a99; }
+.lead { font-size: 1.2rem; color: #6b5a7a; }
+
+/* Hero */
+.hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.gift {
+  font-size: 5rem; background: none; border: none; cursor: pointer;
+  margin-top: 2rem; animation: wobble 2s infinite;
+}
+.gift img {
+  display: block; width: clamp(120px, 30vw, 180px); height: auto;
+  border-radius: 8px; box-shadow: 0 8px 24px rgba(227, 10, 23, .25);
+  transition: transform .2s;
+}
+.gift:hover img { transform: scale(1.1); }
+.hint { font-size: .9rem; color: #8a7a99; margin-top: .5rem; }
+@keyframes wobble {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(8deg); }
+  60% { transform: rotate(-4deg); }
+  80% { transform: rotate(4deg); }
+}
+
+/* Contenu caché tant que la surprise n'est pas ouverte */
+body:not(.open) .reveal { display: none; }
+body.open .reveal { animation: fadeUp .8s ease both; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+
+#message-text { font-size: 1.15rem; white-space: pre-line; }
+.signature { margin-top: 1.5rem; font-family: Georgia, serif; font-style: italic; font-size: 1.2rem; }
+
+/* Raisons */
+#raisons-list { list-style: none; display: grid; gap: .8rem; text-align: left; }
+#raisons-list li {
+  background: #fff; border-radius: 14px; padding: 1rem 1.2rem;
+  box-shadow: 0 4px 14px rgba(224, 69, 123, .12);
+}
+#raisons-list li::before { content: "💖 "; }
+
+
+/* Fin */
+.final { padding-bottom: 6rem; }
+.btn {
+  margin-top: 1.5rem; padding: .8rem 1.6rem; border: none; border-radius: 999px;
+  background: #e0457b; color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer;
+}
+.btn:hover { background: #c93668; }
+/* GIF */
+.gif-turc {
+  display: block; margin: 2rem auto 0;
+  width: min(220px, 60vw); height: auto;
+  border-radius: 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, .15);
+}
+
+/* Téléphone */
+@media (max-width: 480px) {
+  section { padding: 3rem 5vw; }
+  h2 { font-size: 1.5rem; }
+  #message-text { font-size: 1rem; line-height: 1.6; }
+  #message-text, .signature { text-wrap: balance; }
+  .lead { font-size: 1.05rem; }
+}
+@media (hover: none) {
+  .gift:hover img { transform: none; }
+}
+
+/* Stickers emojis */
+.sticker {
+  display: block; height: auto; margin: 0 auto 1rem;
+  filter: drop-shadow(0 10px 14px rgba(224, 69, 123, .3));
+  animation: flotte 3s ease-in-out infinite;
+}
+.sticker-amoureux { width: 110px; --tilt: -8deg; }
+.sticker-bisou { width: min(240px, 65vw); --tilt: 4deg; animation-duration: 3.6s; }
+@keyframes flotte {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt)); }
+  50% { transform: translateY(-10px) rotate(calc(var(--tilt) * -1)); }
+}
+/* Sur grand écran, le smiley amoureux se pose en coin de la liste */
+@media (min-width: 700px) {
+  #raisons { position: relative; }
+  .sticker-amoureux {
+    position: absolute; top: 2.5rem; right: 2vw;
+    width: 120px; margin: 0; z-index: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker, .gift { animation: none; }
+}

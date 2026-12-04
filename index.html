@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site esma</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <section class="hero">
+    <p class="small">Une surprise t'attend…</p>
+    <h1>Pour la plus belle des Turques !</h1>
+    <button id="open-btn" class="gift" aria-label="Ouvrir la surprise"><img src="images/Flag_of_Turkey.svg" alt="Drapeau turc"></button>
+    <p class="hint">Clique sur le drapeau</p>
+  </section>
+
+  <section class="reveal" id="message">
+    <h2>Un petit mot pour toi</h2>
+    <p id="message-text"></p>
+    <p id="signature" class="signature"></p>
+    <img src="images/turc-danse.gif" alt="Un Turc qui danse" class="gif-turc">
+  </section>
+
+  <section class="reveal" id="raisons">
+    <img src="images/emoji-amoureux.png" alt="" class="sticker sticker-amoureux">
+    <h2>Pourquoi tu es géniale</h2>
+    <ul id="raisons-list"></ul>
+  </section>
+
+  <section class="reveal final">
+    <img src="images/emoji-bisou.png" alt="" class="sticker sticker-bisou">
+    <h2 id="final-title"></h2>
+    <p id="final-text"></p>
+    <button id="again-btn" class="btn">Encore des cœurs 💕</button>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
